@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<robot name="simple_arm">
+
+  <!-- 材质定义 -->
+  <material name="blue">
+    <color rgba="0 0 1 0.8"/>
+  </material>
+  <material name="red">
+    <color rgba="1 0 0 0.8"/>
+  </material>
+  <material name="green">
+    <color rgba="0 1 0 0.8"/>
+  </material>
+  <material name="yellow">
+    <color rgba="1 1 0 0.8"/>
+  </material>
+
+  <!-- 底座 -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.2 0.2 0.05"/>
+      </geometry>
+      <material name="green"/>
+    </visual>
+  </link>
+
+  <!-- 关节1：底座旋转 -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.05"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- 关节1 可视化小球 -->
+  <link name="joint1_marker">
+    <visual>
+      <geometry>
+        <sphere radius="0.06"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+  <joint name="fix_joint1_marker" type="fixed">
+    <parent link="base_link"/>
+    <child link="joint1_marker"/>
+    <origin xyz="0 0 0.05"/>
+  </joint>
+
+  <!-- 大臂 -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.08 0.08 0.3"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <!-- 关节2：小臂俯仰 -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.3"/> <!-- 关节点在大臂顶端（z=0.3） -->
+    <axis xyz="0 1 0"/>      <!-- 绕Y轴俯仰，方向正确 -->
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- 关节2 可视化小球 -->
+  <link name="joint2_marker">
+    <visual>
+      <geometry>
+        <sphere radius="0.06"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+  <joint name="fix_joint2_marker" type="fixed">
+    <parent link="link1"/>
+    <child link="joint2_marker"/>
+    <origin xyz="0 0 0.3"/>
+  </joint>
+
+  <!-- 小臂 -->
+  <link name="link2">
+    <visual>
+      <!-- ✅ 把旋转写在origin的rpy里，绕Y轴转90度，直接生效 -->
+      <origin xyz="0.15 0 0" rpy="0 1.57 0"/>
+      <geometry>
+        <box size="0.08 0.08 0.3"/>
+      </geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+</robot>

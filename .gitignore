@@ -1,0 +1,26 @@
+# ROS2 / colcon 构建产物
+/build/
+/install/
+/log/
+
+# MediaPipe 模型文件：单独下载，不上传仓库
+/robotv1_shape/models/hand_detection/hand_landmarker.task
+
+# Python 缓存与本地虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# IDE 与操作系统临时文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

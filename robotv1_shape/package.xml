@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- package.xml 管【安装依赖】 -->
+
+<!-- ROS2版本格式 -->
+<package format="3">
+
+  <!-- 功能包名字，必须和文件夹名字一样 -->
+  <name>robotv1_shape</name>
+
+  <version>0.0.0</version>
+  <description>Hand shake robot with vision</description>
+
+  <!-- 作者信息&开源协议 -->
+  <maintainer email="alanyin@example.com">alanyin</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- 编译工具 -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS2 Python支持 -->
+  <depend>rclpy</depend>
+
+  <!-- ROS2标准消息 -->
+  <depend>std_msgs</depend>
+
+  <!-- 摄像头&图像相关 -->
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
